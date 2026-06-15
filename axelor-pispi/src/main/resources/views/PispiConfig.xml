@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+  http://axelor.com/xml/ns/object-views/object-views_7.2.xsd">
+
+    <!-- Sélections -->
+    <selection name="pispi.environnement.select">
+        <option value="SANDBOX">Sandbox (test BCEAO)</option>
+        <option value="PRODUCTION">Production</option>
+    </selection>
+
+    <!-- Vue liste -->
+    <grid name="pispi-config-grid"
+          title="Configurations PI-SPI"
+          model="com.axelor.apps.pispi.db.PispiConfig">
+        <field name="company"/>
+        <field name="apiUrl"/>
+        <field name="environnement"/>
+    </grid>
+
+    <!-- Vue formulaire -->
+    <form name="pispi-config-form"
+          title="Configuration PI-SPI"
+          model="com.axelor.apps.pispi.db.PispiConfig">
+
+        <panel name="mainPanel" title="Connexion API PI-SPI">
+            <field name="company"
+                   required="true"
+                   colSpan="6"/>
+            <field name="environnement"
+                   colSpan="6"/>
+            <field name="apiUrl"
+                   required="true"
+                   colSpan="12"
+                   placeholder="https://sandbox.api.pi-bceao.com/piz/v1"/>
+            <field name="tokenUrl"
+                   required="true"
+                   colSpan="12"
+                   placeholder="https://sandbox.api.pi-bceao.com/oauth/token"/>
+        </panel>
+
+        <panel name="authPanel" title="Authentification OAuth2">
+            <field name="clientId"
+                   required="true"
+                   colSpan="6"/>
+            <field name="clientSecret"
+                   required="true"
+                   colSpan="6"
+                   widget="password"/>
+        </panel>
+
+        <panel name="advancedPanel" title="Paramètres avancés">
+            <field name="timeoutSeconds"
+                   colSpan="6"/>
+            <field name="maxRetry"
+                   colSpan="6"/>
+        </panel>
+
+        <panel name="actionPanel" title="Actions" sidebar="true">
+            <button name="testerConnexionBtn"
+                    title="Tester la connexion"
+                    onClick="action-pispi-config-method-tester-connexion"/>
+        </panel>
+
+    </form>
+
+    <action-method name="action-pispi-config-method-tester-connexion">
+        <call class="com.axelor.apps.pispi.web.PispiConfigController"
+              method="testerConnexion"/>
+    </action-method>
+
+</object-views>

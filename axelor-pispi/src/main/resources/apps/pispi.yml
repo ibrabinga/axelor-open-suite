@@ -1,0 +1,15 @@
+---
+name: PI-SPI BCEAO
+code: pispi
+typeSelect: standard
+installOrder: 2095
+description: |
+  Connecteur sécurisé entre Axelor et l'API Business
+  PI-SPI de la BCEAO pour l'automatisation des
+  paiements interbancaires dans la zone UEMOA
+modules:
+  axelor-pispi
+dependsOn:
+  - bank-payment
+  - account
+sequence: 10

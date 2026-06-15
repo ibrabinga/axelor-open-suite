@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+  http://axelor.com/xml/ns/object-views/object-views_7.2.xsd">
+
+    <!-- ═══════════════════════════════════════════════════
+         MENU PRINCIPAL PI-SPI
+         Rattaché au menu Comptabilité (account-root)
+         ═══════════════════════════════════════════════════ -->
+
+    <menuitem name="account-root-pispi"
+              parent="account-root"
+              title="PI-SPI BCEAO"
+              order="1100"/>
+
+    <!-- ───────────────────────────────────────────────────
+         Sous-menu : Transactions PI-SPI
+         ─────────────────────────────────────────────────── -->
+
+    <menuitem name="account-root-pispi-transactions"
+              parent="account-root-pispi"
+              title="Transactions PI-SPI"
+              action="pispi.transaction.all"
+              order="100"/>
+
+    <action-view name="pispi.transaction.all"
+                 title="Transactions PI-SPI"
+                 model="com.axelor.apps.pispi.db.PispiTransaction">
+        <view type="grid" name="pispi-transaction-grid"/>
+        <view type="form" name="pispi-transaction-form"/>
+    </action-view>
+
+    <!-- ───────────────────────────────────────────────────
+         Sous-menu : Transactions sortantes
+         ─────────────────────────────────────────────────── -->
+
+    <menuitem name="account-root-pispi-transactions-sortantes"
+              parent="account-root-pispi"
+              title="Paiements sortants"
+              action="pispi.transaction.sortant"
+              order="200"/>
+
+    <action-view name="pispi.transaction.sortant"
+                 title="Paiements sortants PI-SPI"
+                 model="com.axelor.apps.pispi.db.PispiTransaction">
+        <view type="grid" name="pispi-transaction-grid"/>
+        <view type="form" name="pispi-transaction-form"/>
+        <domain>self.sens = 'SORTANT'</domain>
+    </action-view>
+
+    <!-- ───────────────────────────────────────────────────
+         Sous-menu : Transactions entrantes
+         ─────────────────────────────────────────────────── -->
+
+    <menuitem name="account-root-pispi-transactions-entrantes"
+              parent="account-root-pispi"
+              title="Paiements entrants"
+              action="pispi.transaction.entrant"
+              order="300"/>
+
+    <action-view name="pispi.transaction.entrant"
+                 title="Paiements entrants PI-SPI"
+                 model="com.axelor.apps.pispi.db.PispiTransaction">
+        <view type="grid" name="pispi-transaction-grid"/>
+        <view type="form" name="pispi-transaction-form"/>
+        <domain>self.sens = 'ENTRANT'</domain>
+    </action-view>
+
+    <!-- ───────────────────────────────────────────────────
+         Sous-menu : Alias PI-SPI
+         ─────────────────────────────────────────────────── -->
+
+    <menuitem name="account-root-pispi-alias"
+              parent="account-root-pispi"
+              title="Alias PI-SPI"
+              action="pispi.alias.all"
+              order="400"/>
+
+    <action-view name="pispi.alias.all"
+                 title="Alias PI-SPI"
+                 model="com.axelor.apps.pispi.db.PispiAlias">
+        <view type="grid" name="pispi-alias-grid"/>
+        <view type="form" name="pispi-alias-form"/>
+    </action-view>
+
+    <!-- ═══════════════════════════════════════════════════
+         MENU CONFIGURATION PI-SPI
+         Rattaché à la config Comptabilité (account-conf)
+         ═══════════════════════════════════════════════════ -->
+
+    <menuitem name="account-conf-pispi"
+              parent="account-conf"
+              title="PI-SPI BCEAO"
+              order="900"/>
+
+    <!-- ───────────────────────────────────────────────────
+         Sous-menu : Configuration API
+         ─────────────────────────────────────────────────── -->
+
+    <menuitem name="account-conf-pispi-config"
+              parent="account-conf-pispi"
+              title="Configuration API PI-SPI"
+              action="pispi.config.all"
+              order="100"/>
+
+    <action-view name="pispi.config.all"
+                 title="Configuration PI-SPI"
+                 model="com.axelor.apps.pispi.db.PispiConfig">
+        <view type="grid" name="pispi-config-grid"/>
+        <view type="form" name="pispi-config-form"/>
+    </action-view>
+
+</object-views>

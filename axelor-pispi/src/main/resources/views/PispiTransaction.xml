@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+  http://axelor.com/xml/ns/object-views/object-views_7.2.xsd">
+
+    <!-- Sélections -->
+    <selection name="pispi.sens.select">
+        <option value="SORTANT">Sortant</option>
+        <option value="ENTRANT">Entrant</option>
+    </selection>
+
+    <selection name="pispi.type.operation.select">
+        <option value="PAIEMENT_ENVOYE">Paiement envoyé</option>
+        <option value="PAIEMENT_GROUPE">Paiement groupé</option>
+        <option value="DEMANDE_PAIEMENT">Demande de paiement</option>
+        <option value="PAIEMENT_RECU">Paiement reçu</option>
+    </selection>
+
+    <selection name="pispi.statut.select">
+        <option value="INITIE">Initié</option>
+        <option value="ENVOYE">Envoyé</option>
+        <option value="IRREVOCABLE">Irrévocable ✅</option>
+        <option value="REJETE">Rejeté ❌</option>
+        <option value="ANNULE">Annulé</option>
+    </selection>
+
+    <!-- Vue liste -->
+    <grid name="pispi-transaction-grid"
+          title="Transactions PI-SPI"
+          orderBy="-sentAt"
+          model="com.axelor.apps.pispi.db.PispiTransaction">
+        <hilite if="pispiStatus == 'IRREVOCABLE'" color="success"/>
+        <hilite if="pispiStatus == 'REJETE'" color="danger"/>
+        <hilite if="pispiStatus == 'ENVOYE'" color="warning"/>
+        <field name="txId" width="180"/>
+        <field name="sens"/>
+        <field name="typeOperation"/>
+        <field name="pispiStatus"/>
+        <field name="sentAt"/>
+        <field name="irrevocableAt"/>
+        <field name="bankOrder"/>
+        <field name="statutRaison"/>
+    </grid>
+
+    <!-- Vue formulaire -->
+    <form name="pispi-transaction-form"
+          title="Transaction PI-SPI"
+          model="com.axelor.apps.pispi.db.PispiTransaction">
+
+        <panel name="statusPanel" title="Statut PI-SPI" readonlyIf="true">
+            <field name="pispiStatus"
+                   colSpan="6"
+                   widget="NavSelect"/>
+            <field name="sens"
+                   colSpan="3"/>
+            <field name="typeOperation"
+                   colSpan="3"/>
+            <field name="statutRaison"
+                   colSpan="12"
+                   showIf="pispiStatus == 'REJETE'"/>
+        </panel>
+
+        <panel name="identifiantsPanel" title="Identifiants PI-SPI" readonlyIf="true">
+            <field name="txId"
+                   colSpan="6"/>
+            <field name="end2endId"
+                   colSpan="6"/>
+            <field name="instructionId"
+                   colSpan="6"
+                   showIf="typeOperation == 'PAIEMENT_GROUPE'"/>
+        </panel>
+
+        <panel name="datesPanel" title="Dates" readonlyIf="true">
+            <field name="sentAt"
+                   colSpan="6"/>
+            <field name="irrevocableAt"
+                   colSpan="6"/>
+        </panel>
+
+        <panel name="axelorLinksPanel" title="Liens Axelor" readonlyIf="true">
+            <field name="bankOrder"
+                   colSpan="6"
+                   form-view="bank-order-form"
+                   grid-view="bank-order-grid"
+                   showIf="bankOrder != null"/>
+            <field name="bankOrderLine"
+                   colSpan="6"
+                   showIf="bankOrderLine != null"/>
+            <field name="invoice"
+                   colSpan="6"
+                   form-view="invoice-form"
+                   grid-view="invoice-grid"
+                   showIf="invoice != null"/>
+        </panel>
+
+    </form>
+
+</object-views>

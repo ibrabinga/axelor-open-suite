@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_7.1.xsd">
+
+    <module name="pispi" package="com.axelor.apps.pispi.db"/>
+
+    <entity name="PispiConfig" cacheable="true">
+
+        <many-to-one name="company"
+                     ref="com.axelor.apps.base.db.Company"
+                     title="Société"
+                     required="true"
+                     unique="true"/>
+
+        <string name="apiUrl"
+                title="URL de l'API PI-SPI"
+                required="true"/>
+
+        <string name="tokenUrl"
+                title="URL du serveur OAuth2"
+                required="true"/>
+
+        <string name="clientId"
+                title="Client ID"
+                required="true"/>
+
+        <string name="clientSecret"
+                title="Client Secret"
+                required="true"
+                encrypted="true"/>
+
+        <string name="environnement"
+                title="Environnement"
+                selection="pispi.environnement.select"/>
+
+        <integer name="timeoutSeconds"
+                 title="Timeout (secondes)"
+                 default="30"/>
+
+        <integer name="maxRetry"
+                 title="Nombre max de retry"
+                 default="3"/>
+
+    </entity>
+
+</domain-models>

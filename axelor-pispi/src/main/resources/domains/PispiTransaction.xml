@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_7.1.xsd">
+
+    <module name="pispi" package="com.axelor.apps.pispi.db"/>
+
+    <entity name="PispiTransaction">
+
+        <!-- Identifiants PI-SPI -->
+        <string name="txId"
+                title="Transaction ID (txId)"
+                required="true"/>
+
+        <string name="instructionId"
+                title="Instruction ID (bulk)"
+                help="Identifiant commun à toutes les transactions d'un même paiement en masse"/>
+
+        <string name="end2endId"
+                title="End-to-End ID (PI-SPI)"
+                help="Identifiant unique retourné par la BCEAO"/>
+
+        <!-- Sens et type de l'opération -->
+        <string name="sens"
+                title="Sens"
+                required="true"
+                selection="pispi.sens.select"/>
+
+        <string name="typeOperation"
+                title="Type d'opération"
+                required="true"
+                selection="pispi.type.operation.select"/>
+
+        <!-- Statut PI-SPI -->
+        <string name="pispiStatus"
+                title="Statut PI-SPI"
+                selection="pispi.statut.select"/>
+
+        <string name="statutRaison"
+                title="Raison du statut"
+                help="Code de rejet PI-SPI (ex: AG07, BE23, DU03...)"/>
+
+        <!-- Dates -->
+        <datetime name="sentAt"
+                  title="Date d'envoi"/>
+
+        <datetime name="irrevocableAt"
+                  title="Date d'irrévocabilité"/>
+
+        <!-- Relations vers Axelor (paiements sortants) -->
+        <many-to-one name="bankOrder"
+                     ref="com.axelor.apps.bankpayment.db.BankOrder"
+                     title="Ordre bancaire"
+                     help="Renseigné pour les paiements sortants (fournisseurs, salaires)"/>
+
+        <many-to-one name="bankOrderLine"
+                     ref="com.axelor.apps.bankpayment.db.BankOrderLine"
+                     title="Ligne d'ordre bancaire"
+                     help="Renseigné pour les paiements sortants unitaires"/>
+
+        <!-- Relation vers Axelor (paiements entrants) -->
+        <many-to-one name="invoice"
+                     ref="com.axelor.apps.account.db.Invoice"
+                     title="Facture client"
+                     help="Renseigné pour les paiements entrants (demandes de paiement client)"/>
+
+    </entity>
+
+</domain-models>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_7.1.xsd">
+
+    <module name="pispi" package="com.axelor.apps.pispi.db"/>
+
+    <entity name="PispiAlias">
+
+        <many-to-one name="bankDetails"
+                     ref="com.axelor.apps.base.db.BankDetails"
+                     title="Coordonnées bancaires"
+                     required="true"/>
+
+        <string name="cle"
+                title="Clé (UUID alias PI-SPI)"
+                required="true"/>
+
+        <string name="typeAlias"
+                title="Type d'alias"
+                required="true"
+                selection="pispi.type.alias.select"/>
+
+        <string name="compte"
+                title="Numéro de compte PI-SPI"
+                required="true"/>
+
+        <datetime name="dateCreation"
+                  title="Date de création"/>
+
+    </entity>
+
+</domain-models>

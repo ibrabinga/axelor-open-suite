@@ -1,0 +1,26 @@
+plugins {
+    id 'com.axelor.app'
+}
+
+apply from: "../libs.gradle"
+apply from: "../version.gradle"
+
+apply {
+    version = openSuiteVersion
+}
+
+axelor {
+    title "Axelor PI-SPI BCEAO"
+    description "Connecteur sécurisé entre Axelor et l'API Business PI-SPI de la BCEAO"
+}
+
+dependencies {
+    api project(":modules:axelor-account")
+    api project(":modules:axelor-bank-payment")
+    api project(":modules:axelor-base")
+    api project(":modules:axelor-human-resource")
+    
+    implementation libs.commons_httpclient
+    implementation libs.commons_codec
+    implementation libs.jaxb_bind_api
+}

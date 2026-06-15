@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+  http://axelor.com/xml/ns/object-views/object-views_7.2.xsd">
+
+    <!-- Sélections -->
+    <selection name="pispi.type.alias.select">
+        <option value="SHID">SHID — Adresse de paiement</option>
+        <option value="MCOD">MCOD — Identifiant marchand (USSD)</option>
+    </selection>
+
+    <!-- Vue liste -->
+    <grid name="pispi-alias-grid"
+          title="Alias PI-SPI"
+          model="com.axelor.apps.pispi.db.PispiAlias">
+        <field name="bankDetails"/>
+        <field name="bankDetails.iban"/>
+        <field name="typeAlias"/>
+        <field name="cle"/>
+        <field name="compte"/>
+        <field name="dateCreation"/>
+    </grid>
+
+    <!-- Vue formulaire -->
+    <form name="pispi-alias-form"
+          title="Alias PI-SPI"
+          model="com.axelor.apps.pispi.db.PispiAlias">
+
+        <panel name="mainPanel" title="Informations alias">
+            <field name="bankDetails"
+                   required="true"
+                   colSpan="12"/>
+            <field name="typeAlias"
+                   required="true"
+                   colSpan="6"/>
+            <field name="dateCreation"
+                   colSpan="6"
+                   readonly="true"/>
+            <field name="cle"
+                   required="true"
+                   colSpan="12"
+                   placeholder="Ex: 8b1b2499-3e50-435b-b757-ac7a83d8aa7f"/>
+            <field name="compte"
+                   required="true"
+                   colSpan="12"
+                   placeholder="Ex: CIC2344256727788288822"/>
+        </panel>
+
+    </form>
+
+</object-views>
